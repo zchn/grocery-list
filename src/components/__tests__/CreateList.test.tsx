@@ -22,7 +22,7 @@ vi.mock('react-router-dom', () => ({
 describe('CreateList', () => {
   it('creates a new list and navigates to it', async () => {
     const mockNavigate = vi.fn()
-    ;(useNavigate as any).mockReturnValue(mockNavigate)
+    useNavigate.mockReturnValue(mockNavigate)
 
     render(<CreateList />)
     const createButton = screen.getByText('Create New Grocery List')
