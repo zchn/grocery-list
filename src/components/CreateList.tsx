@@ -22,6 +22,7 @@ export function CreateList() {
       toast({
         title: 'Error creating list',
         status: 'error',
+        description: error,
         duration: 3000,
       })
       setIsCreating(false)
