@@ -54,6 +54,7 @@ export function GroceryListView({ listId }: Props) {
       toast({
         title: 'Error adding item',
         status: 'error',
+        description: error,
         duration: 3000,
       })
     }
@@ -75,6 +76,7 @@ export function GroceryListView({ listId }: Props) {
       toast({
         title: 'Error updating item',
         status: 'error',
+        description: error,
         duration: 3000,
       })
     }
@@ -94,6 +96,7 @@ export function GroceryListView({ listId }: Props) {
       toast({
         title: 'Error removing item',
         status: 'error',
+        description: error,
         duration: 3000,
       })
     }
