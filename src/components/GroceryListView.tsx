@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Box, VStack, Input, Button, Text, Checkbox, IconButton, useToast } from '@chakra-ui/react'
+import { Box, Stack, Input, Button, Text, Checkbox, IconButton, createToaster } from '@chakra-ui/react'
 import { DeleteIcon } from '@chakra-ui/icons'
 import { v4 as uuidv4 } from 'uuid'
 import { doc, onSnapshot, updateDoc } from 'firebase/firestore'
@@ -13,7 +13,7 @@ interface Props {
 export function GroceryListView({ listId }: Props) {
   const [list, setList] = useState<GroceryList | null>(null)
   const [newItemName, setNewItemName] = useState('')
-  const toast = useToast()
+  const toast = createToaster()
 
   useEffect(() => {
     const unsubscribe = onSnapshot(doc(db, 'lists', listId), (doc) => {
@@ -21,11 +21,11 @@ export function GroceryListView({ listId }: Props) {
         const data = doc.data() as GroceryList
         setList({
           ...data,
-          createdAt: data.createdAt.toDate(),
-          updatedAt: data.updatedAt.toDate(),
+          createdAt: data.createdAt instanceof Date ? data.createdAt : new Date(data.createdAt),
+          updatedAt: data.updatedAt instanceof Date ? data.updatedAt : new Date(data.updatedAt),
           items: data.items.map(item => ({
             ...item,
-            createdAt: item.createdAt.toDate()
+            createdAt: item.createdAt instanceof Date ? item.createdAt : new Date(item.createdAt)
           }))
         })
       }
@@ -108,7 +108,7 @@ export function GroceryListView({ listId }: Props) {
 
   return (
     <Box p={4} maxW="600px" mx="auto">
-      <VStack spacing={4} align="stretch">
+      <Stack gap={4} align="stretch">
         <Box>
           <Input
             value={newItemName}
@@ -121,7 +121,7 @@ export function GroceryListView({ listId }: Props) {
           </Button>
         </Box>
 
-        <VStack spacing={2} align="stretch">
+        <Stack gap={2} align="stretch">
           {list.items.map((item) => (
             <Box
               key={item.id}
@@ -132,7 +132,7 @@ export function GroceryListView({ listId }: Props) {
               alignItems="center"
             >
               <Checkbox
-                isChecked={item.completed}
+                defaultChecked={item.completed}
                 onChange={() => toggleItem(item.id)}
                 mr={2}
               />
@@ -141,14 +141,14 @@ export function GroceryListView({ listId }: Props) {
               </Text>
               <IconButton
                 aria-label="Delete item"
-                icon={<DeleteIcon />}
+                _icon={{ content: <DeleteIcon /> }}
                 size="sm"
                 onClick={() => removeItem(item.id)}
               />
             </Box>
           ))}
-        </VStack>
-      </VStack>
+        </Stack>
+      </Stack>
     </Box>
   )
 }

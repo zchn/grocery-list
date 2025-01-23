@@ -1,9 +1,10 @@
 import React from 'react'
 import { render, RenderOptions } from '@testing-library/react'
-import { ChakraProvider, theme } from '@chakra-ui/react'
+import { ChakraProvider } from '@chakra-ui/react'
+import { theme } from '../theme'
 
 const AllProviders = ({ children }: { children: React.ReactNode }) => (
-  <ChakraProvider theme={theme}>
+  <ChakraProvider value={{ theme }}>
     {children}
   </ChakraProvider>
 )

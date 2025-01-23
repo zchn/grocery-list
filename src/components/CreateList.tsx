@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Box, Button, useToast } from '@chakra-ui/react'
+import { Box, Button, createToaster } from '@chakra-ui/react'
 import { collection, addDoc } from 'firebase/firestore'
 import { db } from '../config/firebase'
 import { useNavigate } from 'react-router-dom'
@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom'
 export function CreateList() {
   const [isCreating, setIsCreating] = useState(false)
   const navigate = useNavigate()
-  const toast = useToast()
+  const toast = createToaster()
 
   const createList = async () => {
     setIsCreating(true)
@@ -34,7 +34,7 @@ export function CreateList() {
       <Button
         colorScheme="blue"
         onClick={createList}
-        isLoading={isCreating}
+        _loading={isCreating}
         size="lg"
       >
         Create New Grocery List
