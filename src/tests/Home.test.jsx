@@ -21,7 +21,7 @@ describe('Home', () => {
     );
 
     expect(screen.getByText('Grocery List App')).toBeInTheDocument();
-    expect(screen.getByText('Create New List')).toBeInTheDocument();
+    expect(screen.getByText('New List')).toBeInTheDocument();
   });
 
   it('creates a new list when button is clicked', async () => {
@@ -35,7 +35,7 @@ describe('Home', () => {
       </BrowserRouter>
     );
 
-    const button = screen.getByText('Create New List');
+    const button = screen.getByText('New List');
     await fireEvent.click(button);
 
     expect(push).toHaveBeenCalled();
