@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, useNavigate } from 'react-router-dom';
 import { vi } from 'vitest';
 import GroceryList from '../components/GroceryList';
 import { onValue, push, remove, update } from 'firebase/database';
@@ -9,6 +9,7 @@ vi.mock('react-router-dom', async () => {
   return {
     ...actual,
     useParams: () => ({ listId: 'test-id' }),
+    useNavigate: vi.fn(() => vi.fn()),
   };
 });
 
@@ -81,5 +82,21 @@ describe('GroceryList', () => {
     fireEvent.click(deleteButton);
 
     expect(remove).toHaveBeenCalled();
+  });
+
+  it('navigates to home when home button is clicked', () => {
+    const mockNavigate = vi.fn();
+    vi.mocked(useNavigate).mockReturnValue(mockNavigate);
+
+    render(
+      <BrowserRouter>
+        <GroceryList />
+      </BrowserRouter>
+    );
+
+    const homeButton = screen.getByTestId('home-button');
+    fireEvent.click(homeButton);
+
+    expect(mockNavigate).toHaveBeenCalledWith('/');
   });
 });
