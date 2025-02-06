@@ -9,7 +9,7 @@ vi.mock('react-router-dom', async () => {
   return {
     ...actual,
     useParams: () => ({ listId: 'test-id' }),
-    useNavigate: () => vi.fn(),
+    useNavigate: vi.fn(() => vi.fn()),
   };
 });
 
