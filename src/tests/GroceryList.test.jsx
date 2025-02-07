@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { BrowserRouter, useNavigate } from 'react-router-dom';
 import { vi } from 'vitest';
 import GroceryList from '../components/GroceryList';
@@ -15,6 +15,12 @@ vi.mock('react-router-dom', async () => {
 
 describe('GroceryList', () => {
   beforeEach(() => {
+    Object.assign(navigator, {
+      clipboard: {
+        writeText: vi.fn(() => Promise.resolve()),
+      },
+    });
+    vi.useFakeTimers();
     onValue.mockImplementation((ref, callback) => {
       callback({
         val: () => ({
@@ -98,5 +104,33 @@ describe('GroceryList', () => {
     fireEvent.click(homeButton);
 
     expect(mockNavigate).toHaveBeenCalledWith('/');
+  });
+
+  it('copies URL to clipboard when copy button is clicked', async () => {
+    render(
+      <BrowserRouter>
+        <GroceryList />
+      </BrowserRouter>
+    );
+
+    const copyButton = screen.getByTestId('copy-url-button');
+    expect(copyButton).toHaveTextContent('Copy URL');
+
+    await act(async () => {
+      fireEvent.click(copyButton);
+    });
+
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(window.location.href);
+    expect(copyButton).toHaveTextContent('Copied!');
+
+    await act(async () => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    expect(copyButton).toHaveTextContent('Copy URL');
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 });

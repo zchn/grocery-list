@@ -2,13 +2,20 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ref, onValue, push, remove, update } from 'firebase/database';
 import { db } from '../services/firebase';
-import { CheckCircleIcon, TrashIcon, PlusIcon, HomeIcon } from '@heroicons/react/24/outline';
+import { CheckCircleIcon, TrashIcon, PlusIcon, HomeIcon, ClipboardIcon } from '@heroicons/react/24/outline';
 
 export default function GroceryList() {
   const { listId } = useParams();
   const navigate = useNavigate();
   const [items, setItems] = useState([]);
   const [newItem, setNewItem] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  const copyUrl = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   useEffect(() => {
     const listRef = ref(db, `lists/${listId}`);
@@ -53,14 +60,24 @@ export default function GroceryList() {
   return (
     <div className="max-w-md mx-auto p-4">
       <div className="flex justify-between items-center mb-4">
-        <button
-          onClick={() => navigate('/')}
-          className="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center gap-2"
-          data-testid="home-button"
-        >
-          <HomeIcon className="h-5 w-5" />
-          Home
-        </button>
+        <div className="flex gap-2">
+          <button
+            onClick={() => navigate('/')}
+            className="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center gap-2"
+            data-testid="home-button"
+          >
+            <HomeIcon className="h-5 w-5" />
+            Home
+          </button>
+          <button
+            onClick={copyUrl}
+            className="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500 flex items-center gap-2"
+            data-testid="copy-url-button"
+          >
+            <ClipboardIcon className="h-5 w-5" />
+            {copied ? 'Copied!' : 'Copy URL'}
+          </button>
+        </div>
       </div>
       <form onSubmit={addItem} className="flex gap-2 mb-4">
         <input
